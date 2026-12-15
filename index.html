@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Engineering Role Match — Calibration Instrument</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="eyebrow">Role-Match Calibration Instrument — v2</div>
+    <h1>Engineering Role Match Assessment</h1>
+    <p><span class="js-competency-count">–</span> competencies. <span class="js-question-count">–</span> questions. <span class="js-role-count">–</span> candidate roles, spanning the full ladder from Intern to CTO. This instrument does not assume more architectural complexity equals more seniority, or that management is "above" IC work — a fast, well-scoped MVP and a fault-tolerant distributed system are scored as equally valid depending on what the role and business context actually need.</p>
+    <div class="readout">
+      <div><b class="js-competency-count">–</b>competencies</div>
+      <div><b class="js-question-count">–</b>questions</div>
+      <div><b class="js-role-count">–</b>roles evaluated</div>
+      <div><b>0–100%</b>match scale</div>
+    </div>
+  </div>
+
+  <div id="startscreen" class="panel">
+    <h2>Weighting methodology — read before starting</h2>
+    <p>Every competency is scored 0–100 from your answers. Each of the <span class="js-role-count">–</span> roles has its own <b>weight profile</b> across all <span class="js-competency-count">–</span> competencies, on a 0–3 scale:</p>
+    <div class="taglist" style="margin:10px 0 16px;">
+      <span class="tag" style="background:var(--accent);color:#fff;border-color:var(--accent-ink);">3 = Critical</span>
+      <span class="tag" style="background:var(--amber-soft);color:var(--accent-ink);border-color:#f0c9ab;">2 = Important</span>
+      <span class="tag">1 = Baseline / default relevance</span>
+      <span class="tag taggap" style="background:#F0F3F4;color:#8b98a0;border-color:var(--border);">0 = Not relevant to this role</span>
+    </div>
+    <p>Your <b>Match Score</b> for a role is the weighted average of your competency scores using that role's profile. This means a Founding Engineer profile is rewarded for Startup Mindset, Ownership, and Delivery Speed — not for Enterprise-scale System Design, which it weights at baseline. A Principal Engineer profile is rewarded for Architecture, System Design, and Decision Making, not for Client Communication.</p>
+    <h3>Full weight matrix (<span class="js-competency-count">–</span> competencies × <span class="js-role-count">–</span> roles)</h3>
+    <p class="small">Scroll to inspect. Row = competency, column = role. This entire table is generated below before any question is asked.</p>
+    <div class="scrollx" id="weightTableHolder"></div>
+    <div class="actions">
+      <button class="cta" onclick="startAssessment()">Begin Assessment →</button>
+    </div>
+    <p class="small" style="margin-top:14px;">Format: <span class="js-competency-count">–</span> competencies × 3 questions each (mix of multiple-choice, 1–5 Likert, and scenario-based), grouped one competency per screen. Takes ~20–30 minutes answered honestly.</p>
+  </div>
+
+  <div id="app">
+    <div class="panel">
+      <div class="progress-label">
+        <span id="progLabel" class="mono">COMPETENCY 1 / –</span>
+        <span id="progPct" class="mono">0%</span>
+      </div>
+      <div class="progress-shell"><div class="progress-fill" id="progFill"></div></div>
+      <h2 id="compTitle" class="mono" style="font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;"></h2>
+      <div id="qcards"></div>
+      <div class="navrow">
+        <button class="ghost" id="prevBtn" onclick="prevComp()">← Back</button>
+        <button class="cta" id="nextBtn" onclick="nextComp()" disabled>Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="results" class="hidden"></div>
+
+</div>
+
+<!-- Data files: edit these to add/change competencies, questions, roles, or weights. -->
+<script src="data/competencies.js"></script>
+<script src="data/roles.js"></script>
+<!-- App logic: reads the data files dynamically, shouldn't need edits. -->
+<script src="js/app.js"></script>
+</body>
+</html>
